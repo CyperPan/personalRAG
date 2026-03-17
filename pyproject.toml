@@ -1,0 +1,24 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "knowledge-mastery"
+version = "0.1.0"
+description = "Knowledge Mastery Agent - Adaptive AI output based on user knowledge profiling"
+requires-python = ">=3.11"
+dependencies = [
+    "networkx>=3.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+api = ["fastapi>=0.100", "uvicorn>=0.20"]
+llm = ["litellm>=1.0"]
+dev = ["pytest>=7.0", "hypothesis>=6.0"]
+
+[project.scripts]
+km-demo = "knowledge_mastery.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/knowledge_mastery"]

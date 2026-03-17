@@ -1,0 +1,314 @@
+domain:
+  id: ml
+  name: Machine Learning
+  description: Core machine learning concepts and architectures
+
+nodes:
+  # === Foundations (level 0) ===
+  - id: ml.linear_algebra
+    name: Linear Algebra
+    aliases: [linear algebra, matrix operations, eigenvalues]
+    level: 0
+    discrimination_power: 0.4
+    description: Vectors, matrices, and linear transformations
+
+  - id: ml.probability
+    name: Probability & Statistics
+    aliases: [probability, statistics, distributions, bayes theorem]
+    level: 0
+    discrimination_power: 0.3
+    description: Probability distributions, Bayesian inference, statistical testing
+
+  - id: ml.calculus
+    name: Calculus
+    aliases: [calculus, derivatives, gradients, chain rule]
+    level: 0
+    discrimination_power: 0.3
+    description: Derivatives, integrals, chain rule for optimization
+
+  - id: ml.python
+    name: Python Programming
+    aliases: [python, numpy, pandas]
+    level: 0
+    discrimination_power: 0.2
+    description: Python language and scientific computing libraries
+
+  # === Classical ML (level 1) ===
+  - id: ml.linear_regression
+    name: Linear Regression
+    aliases: [linear regression, OLS, least squares]
+    level: 1
+    discrimination_power: 0.3
+    description: Linear models for regression
+
+  - id: ml.logistic_regression
+    name: Logistic Regression
+    aliases: [logistic regression, log reg, classification]
+    level: 1
+    discrimination_power: 0.4
+    description: Linear models for classification
+
+  - id: ml.decision_tree
+    name: Decision Tree
+    aliases: [decision tree, CART, random forest, gradient boosting, XGBoost]
+    level: 1
+    discrimination_power: 0.4
+    description: Tree-based models and ensemble methods
+
+  - id: ml.svm
+    name: Support Vector Machine
+    aliases: [SVM, support vector machine, kernel trick]
+    level: 1
+    discrimination_power: 0.5
+    description: Margin-based classification with kernel methods
+
+  - id: ml.clustering
+    name: Clustering
+    aliases: [clustering, k-means, DBSCAN, hierarchical clustering]
+    level: 1
+    discrimination_power: 0.3
+    description: Unsupervised grouping algorithms
+
+  # === Deep Learning Basics (level 2) ===
+  - id: ml.neural_network
+    name: Neural Network
+    aliases: [neural network, MLP, perceptron, feedforward network]
+    level: 2
+    discrimination_power: 0.5
+    description: Multi-layer perceptrons and backpropagation
+
+  - id: ml.backpropagation
+    name: Backpropagation
+    aliases: [backpropagation, backprop, gradient descent, SGD, Adam, optimizer]
+    level: 2
+    discrimination_power: 0.6
+    description: Gradient-based optimization for neural networks
+
+  - id: ml.cnn
+    name: Convolutional Neural Network
+    aliases: [CNN, convolutional neural network, convolution, conv2d, ResNet]
+    level: 2
+    discrimination_power: 0.6
+    description: Neural networks for spatial/image data
+
+  - id: ml.rnn
+    name: Recurrent Neural Network
+    aliases: [RNN, recurrent neural network, LSTM, GRU]
+    level: 2
+    discrimination_power: 0.6
+    description: Neural networks for sequential data
+
+  - id: ml.pytorch
+    name: PyTorch
+    aliases: [pytorch, torch, tensor]
+    level: 2
+    discrimination_power: 0.5
+    description: Deep learning framework
+
+  # === Advanced DL (level 3) ===
+  - id: ml.attention
+    name: Attention Mechanism
+    aliases: [attention, self-attention, multi-head attention, QKV, query key value]
+    level: 3
+    discrimination_power: 0.7
+    description: Attention mechanism for sequence modeling
+
+  - id: ml.transformer
+    name: Transformer Architecture
+    aliases: [transformer, transformers, encoder-decoder]
+    level: 3
+    discrimination_power: 0.8
+    description: Self-attention based architecture
+
+  - id: ml.bert
+    name: BERT
+    aliases: [BERT, masked language model, MLM, pre-training]
+    level: 3
+    discrimination_power: 0.7
+    description: Bidirectional encoder representations
+
+  - id: ml.gpt
+    name: GPT / Autoregressive LM
+    aliases: [GPT, autoregressive, language model, causal LM, decoder-only]
+    level: 3
+    discrimination_power: 0.7
+    description: Autoregressive language models
+
+  - id: ml.gan
+    name: GAN
+    aliases: [GAN, generative adversarial network, generator, discriminator]
+    level: 3
+    discrimination_power: 0.6
+    description: Generative adversarial networks
+
+  - id: ml.vae
+    name: VAE
+    aliases: [VAE, variational autoencoder, ELBO, latent space]
+    level: 3
+    discrimination_power: 0.6
+    description: Variational autoencoders
+
+  - id: ml.reinforcement_learning
+    name: Reinforcement Learning
+    aliases: [reinforcement learning, RL, reward, policy gradient, Q-learning, PPO, RLHF]
+    level: 3
+    discrimination_power: 0.7
+    description: Learning from reward signals
+
+  # === Research Frontier (level 4) ===
+  - id: ml.diffusion
+    name: Diffusion Models
+    aliases: [diffusion model, DDPM, score matching, stable diffusion, denoising]
+    level: 4
+    discrimination_power: 0.8
+    description: Denoising diffusion probabilistic models
+
+  - id: ml.moe
+    name: Mixture of Experts
+    aliases: [MoE, mixture of experts, sparse MoE, expert routing]
+    level: 4
+    discrimination_power: 0.9
+    description: Sparse expert routing architectures
+
+  - id: ml.rlhf
+    name: RLHF
+    aliases: [RLHF, reinforcement learning from human feedback, reward model, DPO]
+    level: 4
+    discrimination_power: 0.8
+    description: Aligning language models with human preferences
+
+  - id: ml.multimodal
+    name: Multimodal Models
+    aliases: [multimodal, CLIP, vision-language, image-text]
+    level: 4
+    discrimination_power: 0.7
+    description: Models that process multiple modalities
+
+  - id: ml.quantization
+    name: Model Quantization
+    aliases: [quantization, INT8, INT4, GPTQ, AWQ, bitsandbytes]
+    level: 4
+    discrimination_power: 0.7
+    description: Reducing model precision for efficiency
+
+  - id: ml.distributed_training
+    name: Distributed Training
+    aliases: [distributed training, data parallel, model parallel, FSDP, DeepSpeed, pipeline parallel]
+    level: 4
+    discrimination_power: 0.8
+    description: Training models across multiple GPUs/nodes
+
+edges:
+  # Foundations → Classical ML
+  - source: ml.linear_algebra
+    target: ml.linear_regression
+    strength: 0.8
+  - source: ml.linear_algebra
+    target: ml.logistic_regression
+    strength: 0.6
+  - source: ml.linear_algebra
+    target: ml.svm
+    strength: 0.9
+  - source: ml.probability
+    target: ml.logistic_regression
+    strength: 0.7
+  - source: ml.probability
+    target: ml.clustering
+    strength: 0.5
+
+  # Foundations → DL
+  - source: ml.calculus
+    target: ml.backpropagation
+    strength: 0.9
+  - source: ml.linear_algebra
+    target: ml.neural_network
+    strength: 0.7
+  - source: ml.python
+    target: ml.pytorch
+    strength: 0.6
+
+  # Classical → DL
+  - source: ml.logistic_regression
+    target: ml.neural_network
+    strength: 0.5
+
+  # DL Basics → DL
+  - source: ml.neural_network
+    target: ml.cnn
+    strength: 0.8
+  - source: ml.neural_network
+    target: ml.rnn
+    strength: 0.8
+  - source: ml.backpropagation
+    target: ml.neural_network
+    strength: 0.9
+  - source: ml.backpropagation
+    target: ml.cnn
+    strength: 0.7
+  - source: ml.backpropagation
+    target: ml.rnn
+    strength: 0.7
+
+  # DL → Advanced
+  - source: ml.rnn
+    target: ml.attention
+    strength: 0.6
+  - source: ml.linear_algebra
+    target: ml.attention
+    strength: 0.6
+  - source: ml.attention
+    target: ml.transformer
+    strength: 0.95
+  - source: ml.transformer
+    target: ml.bert
+    strength: 0.85
+  - source: ml.transformer
+    target: ml.gpt
+    strength: 0.85
+  - source: ml.neural_network
+    target: ml.gan
+    strength: 0.7
+  - source: ml.probability
+    target: ml.vae
+    strength: 0.7
+  - source: ml.neural_network
+    target: ml.vae
+    strength: 0.7
+  - source: ml.probability
+    target: ml.reinforcement_learning
+    strength: 0.5
+
+  # Advanced → Frontier
+  - source: ml.probability
+    target: ml.diffusion
+    strength: 0.7
+  - source: ml.neural_network
+    target: ml.diffusion
+    strength: 0.6
+  - source: ml.transformer
+    target: ml.moe
+    strength: 0.8
+  - source: ml.gpt
+    target: ml.rlhf
+    strength: 0.8
+  - source: ml.reinforcement_learning
+    target: ml.rlhf
+    strength: 0.7
+  - source: ml.transformer
+    target: ml.multimodal
+    strength: 0.7
+  - source: ml.cnn
+    target: ml.multimodal
+    strength: 0.5
+  - source: ml.pytorch
+    target: ml.quantization
+    strength: 0.5
+  - source: ml.neural_network
+    target: ml.quantization
+    strength: 0.6
+  - source: ml.pytorch
+    target: ml.distributed_training
+    strength: 0.7
+  - source: ml.neural_network
+    target: ml.distributed_training
+    strength: 0.5
