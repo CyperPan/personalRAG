@@ -8,6 +8,9 @@ from pathlib import Path
 from knowledge_mastery.engine import KnowledgeMasteryEngine
 
 
+DEFAULT_OBS_NOTE_DIR = Path.home() / "obs_note"
+
+
 def main() -> None:
     graphs_dir = Path(__file__).parent.parent.parent / "graphs"
     if not graphs_dir.exists():
@@ -33,6 +36,9 @@ def main() -> None:
     print("  /scan-project <p> Scan project files")
     print("  /set <node> <0-1> Manually set mastery level")
     print("  /remove <node>    Remove a mastery entry")
+    print("  /sync [project]   Sync profile into Claude Code memory")
+    print("  /save [dir]       Save profile as Markdown to obs_note (or dir)")
+    print("  /load [file]      Load edited Markdown profile from obs_note")
     print("  /edit             Export editable YAML profile")
     print("  /import           Import edited YAML profile")
     print("  /ai <text>        Simulate AI response (for context)")
@@ -88,6 +94,18 @@ def main() -> None:
 
         if text.startswith("/remove "):
             _remove_mastery(engine, user_id, text[8:].strip())
+            continue
+
+        if text.startswith("/sync"):
+            _sync_claude(engine, user_id, text[5:].strip())
+            continue
+
+        if text.startswith("/save"):
+            _save_md(engine, user_id, text[5:].strip())
+            continue
+
+        if text.startswith("/load"):
+            _load_md(engine, user_id, text[5:].strip())
             continue
 
         if text == "/edit":
@@ -274,6 +292,46 @@ def _import_profile(engine: KnowledgeMasteryEngine, user_id: str) -> None:
         print(f"  Imported {len(profile.mastery)} mastery entries.")
     except Exception as e:
         print(f"  Import error: {e}")
+    print()
+
+
+def _sync_claude(engine: KnowledgeMasteryEngine, user_id: str, args: str) -> None:
+    project_dir = args if args else None
+    try:
+        path = engine.sync_to_claude_memory(user_id, project_dir)
+        print(f"  Profile synced to Claude Code memory: {path}")
+        if not project_dir:
+            print("  (Home scope — active in all projects)")
+        else:
+            print(f"  (Scoped to project: {project_dir})")
+    except Exception as e:
+        print(f"  Sync error: {e}")
+    print()
+
+
+def _save_md(engine: KnowledgeMasteryEngine, user_id: str, args: str) -> None:
+    output_dir = Path(args) if args else DEFAULT_OBS_NOTE_DIR
+    try:
+        path = engine.save_profile_md(user_id, output_dir)
+        print(f"  Profile saved to: {path}")
+    except Exception as e:
+        print(f"  Save error: {e}")
+    print()
+
+
+def _load_md(engine: KnowledgeMasteryEngine, user_id: str, args: str) -> None:
+    if args:
+        file_path = Path(args)
+    else:
+        file_path = DEFAULT_OBS_NOTE_DIR / f"knowledge_profile_{user_id}.md"
+
+    try:
+        profile = engine.load_profile_md(file_path)
+        print(f"  Loaded {len(profile.mastery)} mastery entries from: {file_path}")
+    except FileNotFoundError:
+        print(f"  File not found: {file_path}")
+    except Exception as e:
+        print(f"  Load error: {e}")
     print()
 
 

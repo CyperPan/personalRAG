@@ -2,11 +2,17 @@
 
 from __future__ import annotations
 
+from datetime import datetime
 from pathlib import Path
 
 from knowledge_mastery.cold_start.profiler import ColdStartQuestion, select_questions
 from knowledge_mastery.decision.engine import ExplanationPlan, decide
 from knowledge_mastery.export.compact import export_profile as _export_profile
+from knowledge_mastery.export.claude_memory import sync_to_claude_memory
+from knowledge_mastery.export.markdown import (
+    load_markdown_file,
+    save_markdown_file,
+)
 from knowledge_mastery.graph_loader import KnowledgeGraph
 from knowledge_mastery.models.events import (
     ObservationEvent,
@@ -207,6 +213,79 @@ class KnowledgeMasteryEngine:
         """Export profile as compact text for system prompt injection."""
         profile = self._get_or_create_profile(user_id)
         return _export_profile(profile, self.graph, token_budget)
+
+    def save_profile_md(
+        self,
+        user_id: str,
+        output_dir: str | Path,
+        filename: str | None = None,
+    ) -> Path:
+        """Save profile as a Markdown file to the specified directory.
+
+        The Markdown file is human-readable and editable. Users can modify
+        scores directly, then use load_profile_md to re-import changes.
+        """
+        profile = self._get_or_create_profile(user_id)
+        return save_markdown_file(profile, self.graph, output_dir, filename)
+
+    def load_profile_md(self, file_path: str | Path) -> UserProfile:
+        """Load and apply a user-edited Markdown profile.
+
+        Reads the Markdown file, extracts mastery scores and tags,
+        then applies them as user_edit entries (highest priority).
+        """
+        data = load_markdown_file(file_path)
+        user_id = data.get("user_id")
+        if not user_id:
+            raise ValueError("Markdown file missing user_id in frontmatter")
+
+        profile = self._get_or_create_profile(user_id)
+        now = datetime.now()
+        edited_nodes: list[str] = []
+
+        for node_id, score in data["mastery"].items():
+            if node_id not in self.graph.nodes:
+                continue
+            entry = MasteryEntry(
+                score=score,
+                confidence=1.0,
+                last_updated=now,
+                observation_count=0,
+                source="user_edit",
+            )
+            profile.mastery[node_id] = entry
+            edited_nodes.append(node_id)
+
+        if data.get("tags"):
+            profile.tags = data["tags"]
+
+        for node_id in edited_nodes:
+            propagate(self.graph, profile, node_id)
+
+        self.storage.save_profile(profile)
+        return profile
+
+    # ── Claude Code Memory ────────────────────────────────────
+
+    def sync_to_claude_memory(
+        self,
+        user_id: str,
+        project_dir: str | Path | None = None,
+    ) -> Path:
+        """Sync user profile into Claude Code's memory system.
+
+        Writes the knowledge profile as a Claude Code memory file so that
+        Claude automatically adapts explanation depth in future conversations.
+
+        Args:
+            user_id: The user identifier.
+            project_dir: Scope to a project directory. None = home scope.
+
+        Returns:
+            Path to the written memory file.
+        """
+        profile = self._get_or_create_profile(user_id)
+        return sync_to_claude_memory(profile, self.graph, project_dir)
 
     # ── Search ──────────────────────────────────────────────────
 
